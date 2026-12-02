@@ -1,0 +1,10 @@
+{
+  "country": "GB",
+  "currency": "GBP",
+  "note": "The only cards the treasurer may buy. `npm run bitrefill:check -- --save` confirms each productId against Bitrefill's live catalogue and writes the real one here. Until that has been run with a key, the productId values below are taken from the store's page addresses and are unverified.",
+  "brands": {
+    "greggs": { "name": "Greggs", "query": "Greggs", "productId": "greggs-uk", "match": ["greggs"] },
+    "costa": { "name": "Costa Coffee", "query": "Costa Coffee", "productId": "costa-coffee-uk", "match": ["costa"] },
+    "amazon": { "name": "Amazon.co.uk", "query": "Amazon.co.uk", "productId": "amazon-uk", "match": ["amazon"] }
+  }
+}

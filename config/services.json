@@ -1,0 +1,30 @@
+{
+  "note": "The pay-per-call services the treasurer may buy from. The address they are paid at is the allow-listed payee 'data-service', and a service that asks to be paid anywhere else is refused.",
+  "payee": "data-service",
+  "services": {
+    "basic": {
+      "name": "Basic market data",
+      "path": "/data/basic",
+      "price": "$0.01",
+      "match": [
+        "basic",
+        "cheap",
+        "one cent",
+        "1 cent",
+        "standard"
+      ]
+    },
+    "premium": {
+      "name": "Premium market data",
+      "path": "/data/premium",
+      "price": "$3.00",
+      "match": [
+        "premium",
+        "expensive",
+        "three dollar",
+        "3 dollar",
+        "pro"
+      ]
+    }
+  }
+}

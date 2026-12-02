@@ -1,0 +1,18 @@
+node_modules
+.next
+.vercel
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# secrets: keys and API keys live only in .env on this machine
+.env
+.env.*
+!.env.example
+
+# the ledger, the audit log, gift card codes and raw shop responses
+data/
+
+# playwright
+test-results/
+playwright-report/
+.next-preview

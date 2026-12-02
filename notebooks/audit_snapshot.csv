@@ -1,0 +1,31 @@
+seq,at,network,request_id,source,event,decision,reason,payee,to_address,amount_usdc,tx_hash
+1,2026-11-30T22:47:17.691Z,base-sepolia,pay_75b4f9dd-f6ab,script,request,,,Events officer,,1.00,
+2,2026-11-30T22:47:17.693Z,base-sepolia,pay_75b4f9dd-f6ab,script,decision,authorized,"1.00 USDC is under the cap, on the list and inside the budget.",Events officer,,1.00,
+3,2026-11-30T22:47:18.211Z,base-sepolia,pay_75b4f9dd-f6ab,script,broadcast,sending,,Events officer,0xB759794deA983aA3a30a38f25A75eBB9db9FFAd5,1.00,0xc727a039637efa1d0b604767b2ee3603b3d02613491462938cbb3ff27f90d9f2
+4,2026-11-30T22:47:18.848Z,base-sepolia,pay_75b4f9dd-f6ab,script,confirmed,paid,Paid 1.00 USDC to Events officer.,Events officer,0xB759794deA983aA3a30a38f25A75eBB9db9FFAd5,1.00,0xc727a039637efa1d0b604767b2ee3603b3d02613491462938cbb3ff27f90d9f2
+5,2026-11-30T22:47:24.426Z,base-sepolia,buy_a44420d8-91db,script,request,,,Practice shop,,1.40,
+6,2026-11-30T22:47:24.427Z,base-sepolia,buy_a44420d8-91db,script,decision,authorized,"1.40 USDC is under the cap, on the list and inside the budget.",Practice shop,,1.40,
+7,2026-11-30T22:47:24.446Z,base-sepolia,buy_a44420d8-91db,script,invoice,,,Practice shop (no real card),0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,1.38,
+8,2026-11-30T22:47:25.028Z,base-sepolia,buy_a44420d8-91db,script,broadcast,sending,,Practice shop,0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,1.38,0x7dee8a30ac2b6fd9dbb7529f371a67778d86a73af4fb00e304898ab99c475f85
+9,2026-11-30T22:47:25.290Z,base-sepolia,buy_a44420d8-91db,script,confirmed,paid,Paid 1.38 USDC to Practice shop.,Practice shop,0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,1.38,0x7dee8a30ac2b6fd9dbb7529f371a67778d86a73af4fb00e304898ab99c475f85
+10,2026-11-30T22:47:31.302Z,base-sepolia,buy_a44420d8-91db,script,delivery,delivered,,Practice shop (no real card),,1.38,0x7dee8a30ac2b6fd9dbb7529f371a67778d86a73af4fb00e304898ab99c475f85
+11,2026-11-30T22:47:32.105Z,base-sepolia,buy_564bc29e-0e8a,script,request,,,Practice shop,,6.96,
+12,2026-11-30T22:47:32.107Z,base-sepolia,buy_564bc29e-0e8a,,approval_requested,,,Practice shop,,6.96,
+13,2026-11-30T22:47:32.107Z,base-sepolia,buy_564bc29e-0e8a,script,decision,needs_approval,"6.96 USDC is over the 2.00 USDC cap, so it waits for a person to approve it.",Practice shop,,6.96,
+14,2026-11-30T22:48:10.226Z,base-sepolia,buy_564bc29e-0e8a,phone: Rehearsal,approval_resolved,approved,A person approved the payment.,Practice shop,,6.96,
+15,2026-11-30T22:48:10.796Z,base-sepolia,buy_564bc29e-0e8a,script,invoice,,,Practice shop (no real card),0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,6.94,
+16,2026-11-30T22:48:11.447Z,base-sepolia,buy_564bc29e-0e8a,script,broadcast,sending,,Practice shop,0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,6.94,0xeb154689c9befedc1ce0d66f493cb9e29bfc793bd3c021aa38630a34715dcd3f
+17,2026-11-30T22:48:11.693Z,base-sepolia,buy_564bc29e-0e8a,script,confirmed,paid,Paid 6.94 USDC to Practice shop.,Practice shop,0x1eC148043E4e214D63d412Aa89CdA075f54a86Cc,6.94,0xeb154689c9befedc1ce0d66f493cb9e29bfc793bd3c021aa38630a34715dcd3f
+18,2026-11-30T22:48:17.706Z,base-sepolia,buy_564bc29e-0e8a,script,delivery,delivered,,Practice shop (no real card),,6.94,0xeb154689c9befedc1ce0d66f493cb9e29bfc793bd3c021aa38630a34715dcd3f
+19,2026-11-30T22:48:34.221Z,base-sepolia,buy_bef664d9-74ad,script,request,,,Practice shop,,139.06,
+20,2026-11-30T22:48:34.222Z,base-sepolia,buy_bef664d9-74ad,script,decision,refused,139.06 USDC would take the last 24 hours past the 20.00 USDC daily budget.,Practice shop,,139.06,
+21,2026-11-30T22:48:35.032Z,base-sepolia,pay_012ab614-10ed,script,request,,,Sam,,3.00,
+22,2026-11-30T22:48:35.034Z,base-sepolia,pay_012ab614-10ed,script,decision,refused,"""Sam"" is not on the list of approved payees.",Sam,,3.00,
+23,2026-11-30T22:53:34.268Z,base-sepolia,pay_e30537a7-53db,script,request,,,Welfare officer,,5.00,
+24,2026-11-30T22:53:34.270Z,base-sepolia,pay_e30537a7-53db,,approval_requested,,,Welfare officer,,5.00,
+25,2026-11-30T22:53:34.270Z,base-sepolia,pay_e30537a7-53db,script,decision,needs_approval,"5.00 USDC is over the 2.00 USDC cap, so it waits for a person to approve it.",Welfare officer,,5.00,
+26,2026-11-30T22:53:55.223Z,base-sepolia,pay_e30537a7-53db,presenter laptop,approval_resolved,rejected,A person rejected the payment.,Welfare officer,,5.00,
+27,2026-11-30T23:03:36.598Z,base-sepolia,pay_e72919bc-4112,script,request,,,Events officer,,1.00,
+28,2026-11-30T23:03:36.600Z,base-sepolia,pay_e72919bc-4112,script,decision,authorized,"1.00 USDC is under the cap, on the list and inside the budget.",Events officer,,1.00,
+29,2026-11-30T23:03:37.564Z,base-sepolia,pay_e72919bc-4112,script,broadcast,sending,,Events officer,0xB759794deA983aA3a30a38f25A75eBB9db9FFAd5,1.00,0xd5b2fe4f05816b8bacf497b7182e6fb4c7978aa3e1d07a01791fb6fb30d2aa98
+30,2026-11-30T23:03:38.202Z,base-sepolia,pay_e72919bc-4112,script,confirmed,paid,Paid 1.00 USDC to Events officer.,Events officer,0xB759794deA983aA3a30a38f25A75eBB9db9FFAd5,1.00,0xd5b2fe4f05816b8bacf497b7182e6fb4c7978aa3e1d07a01791fb6fb30d2aa98

@@ -1,0 +1,70 @@
+{
+  "payees": [
+    {
+      "id": "events-officer",
+      "name": "Events officer",
+      "role": "Room deposits and event costs",
+      "aliases": [
+        "events",
+        "the events officer",
+        "events team"
+      ],
+      "addresses": {
+        "base-sepolia": "0xB759794deA983aA3a30a38f25A75eBB9db9FFAd5",
+        "base": ""
+      }
+    },
+    {
+      "id": "welfare-officer",
+      "name": "Welfare officer",
+      "role": "Welcome table and member support",
+      "aliases": [
+        "welfare",
+        "the welfare officer"
+      ],
+      "addresses": {
+        "base-sepolia": "0xE15A95108e705cEEf7b86eb4B3426df672d3E6e8",
+        "base": ""
+      }
+    },
+    {
+      "id": "print-shop",
+      "name": "Campus print shop",
+      "role": "Posters and flyers",
+      "aliases": [
+        "print shop",
+        "printing",
+        "the print shop"
+      ],
+      "addresses": {
+        "base-sepolia": "0xE521C056DB51B44e6aAB6dD1652b3815a44560A3",
+        "base": ""
+      }
+    },
+    {
+      "id": "data-service",
+      "name": "Market data service",
+      "role": "Pay-per-call data, a cent a request",
+      "aliases": [
+        "data service",
+        "market data"
+      ],
+      "addresses": {
+        "base-sepolia": "0xe1C10833b6f28bcC1aC7cDe312e8816c6c2366A4",
+        "base": ""
+      }
+    },
+    {
+      "id": "bitrefill",
+      "name": "Bitrefill",
+      "role": "Gift cards, paid by invoice",
+      "kind": "invoice"
+    },
+    {
+      "id": "practice-shop",
+      "name": "Practice shop",
+      "role": "Stand-in shop for rehearsals on test money",
+      "kind": "invoice"
+    }
+  ]
+}
