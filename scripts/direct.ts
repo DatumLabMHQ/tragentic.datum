@@ -3,7 +3,7 @@
 // rules are exercised without one. It is not the demo: the demo is the agent on the console.
 //
 //   npm run direct -- pay "Events officer" 1 "room deposit"
-//   npm run direct -- buy Greggs 1 "welcome table"
+//   npm run direct -- buy Costa 1 "welcome table"
 //   npm run direct -- data basic            (needs `npm run x402:server` running)
 import './env';
 import { network } from '../lib/treasury/config';

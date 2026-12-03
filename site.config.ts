@@ -11,6 +11,7 @@ const ph = (v: string, fallback: string) => (v.startsWith('{{') && v.endsWith('}
 const NAV: NavEntry[] = [
   { href: '/', label: 'Home', icon: 'home' },
   { href: '/log', label: 'Activity', icon: 'list' },
+  { href: '/account', label: 'Account', icon: 'user' },
 ];
 // Presenter tools: the talk's fallbacks and the QR codes. They live in a small menu in the sidebar's
 // footer rather than the product's navigation, because they are not part of the product.

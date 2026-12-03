@@ -2,7 +2,7 @@
 
 Tragentic is the agent treasurer: the live demo for "The future of finance is Agentic" at Kingston University on Friday 4 December 2026. An AI agent acts as treasurer for a student society. It holds a small wallet of USDC and works under three rules it cannot change: it pays up to 2 USDC without asking, it never pays more than 20 USDC in 24 hours, and anything in between waits for a person to approve it. It pays only the people on a list, and one button stops everything.
 
-This folder is private. It has no remote and it must not be published. Nothing in it is a bank, and nothing in it tells anyone to buy crypto.
+This folder is private. Its only remote is the private repository `DatumLabMHQ/tragentic.datum`, and it must not be published anywhere else. Nothing in it is a bank, and nothing in it tells anyone to buy crypto.
 
 ## Where things stand (updated on 2 December 2026)
 
@@ -26,17 +26,17 @@ Do these in order. Each one is yours because it needs an account, a key, a captc
 
 1. **The agent's model access is in place.** An Anthropic API key is in `.env`, and the agent ran with it on 30 November. Nothing to do unless you rotate the key. The default model is `claude-opus-5-5`, and it answered in about ten seconds a request. If that feels slow on the day, set `AGENT_MODEL=claude-haiku-5-5` in `.env` and rehearse with it first.
 2. **Top up the test wallet.** The address is `0xbB31fd55A93225248d16956d76FC086e077bBFdb`. My checks used most of the first 20 test USDC, and it held about 0.35 at the end of 30 November, with 0.005 ETH, which is plenty. Claim 20 more at https://faucet.circle.com (Base Sepolia) before you rehearse, and again on Wednesday and Thursday.
-3. **Rehearse on the test network yourself.** Start both consoles (see below) and run act one, the £1 card, the £5 card with the approval page on your phone, the £100 card, and one request from the form. I ran each of these, and this is where you see them for the first time.
+3. **Rehearse on the test network yourself.** Start both consoles (see below) and run the 1 USDC transfer, the £1 card, the £5 card approved on your phone, the £100 card, and one trick request typed in by you.
 4. **Save your rehearsal** with `npm run record -- "My rehearsal on Base Sepolia"` if you want it as a second recording.
 5. **Make a Bitrefill account**, verify the email, create an API key and paste it into `.env` as `BITREFILL_API_KEY`. Then run `npm run bitrefill:check -- --save`. It lists Bitrefill's tools, finds the UK Greggs, Costa and Amazon cards, confirms there is no McDonald's card, and saves the real product ids. If it prints "NOT FOUND" or "COULD NOT BE READ", send that output to Claude before going further.
 6. **Get a keyed RPC for Base mainnet** (Alchemy's free plan is enough) and paste it into `.env` as `RPC_URL_BASE`.
 7. **Create and fund the mainnet wallet.** Run `npm run wallet:new -- --mainnet`, which prints only the address. Send it about 34 USDC and about 1 dollar of ETH, both on Base, the day before and not from an exchange withdrawal on the morning. Then put your own receiving address for the events officer under `"base"` in `config/payees.json`.
-8. **Check an unpaid invoice.** With `NETWORK=base` in `.env`, run `npm run bitrefill:check -- --invoice greggs 1`. It creates an invoice, shows that the amount and the address can be read, and leaves it to expire. Nothing is paid.
-9. **The £1 rehearsal purchase.** See "Switching to real money" below, then run `npm run bitrefill:buy -- greggs 1`. Write down the two numbers it prints (the dollar cost and the seconds from start to code) and put them into the speech. The code goes into "Gift card codes" under Presenter tools. Keep it unspent: it is your reserve code for the day.
+8. **Check an unpaid invoice.** With `NETWORK=base` in `.env`, run `npm run bitrefill:check -- --invoice costa 1`. It creates an invoice, shows that the amount and the address can be read, and leaves it to expire. Nothing is paid.
+9. **The £1 rehearsal purchase.** See "Switching to real money" below, then run `npm run bitrefill:buy -- costa 1`. Write down the two numbers it prints (the dollar cost and the seconds from start to code) and put them into the speech. The code goes into "Gift card codes" under Presenter tools. Keep it unspent: it is your reserve code for the day.
 10. **Record the mainnet rehearsal.** Run `npm run record -- "Mainnet rehearsal"` so the offline replay has the real thing.
 11. **Two full rehearsals on your phone hotspot**, with the approval page on a real phone, and in the room if you can.
 12. **Set `GBP_USD_ESTIMATE`** in `.env` on the morning of the talk. It is only used to price a card before the invoice exists.
-13. **Find the nearest Greggs that takes the code at the till.** Nobody has checked this.
+13. **Find the nearest Costa that takes the code at the till.** Nobody has checked this. Greggs was dropped on 3 December because its smallest card is £5.
 
 ## Starting the console
 
@@ -68,7 +68,7 @@ The phone has to reach the laptop. On your hotspot, with the laptop joined to it
 
 1. Laptop on the phone hotspot. `npm run doctor -- --all` shows balances on both networks, the stop button off and the audit log intact.
 2. `.env` is set for real money (next section). Run `npm run demo` before the laptop is mirrored to the projector. It opens two browser tabs: the main console, which says "Base, real money", and port 4590, which says "Base Sepolia, test money".
-3. The approval page is open on the nominated student's phone and says "Nothing is waiting for approval".
+3. The approval page is open on your own phone and says "Nothing is waiting for approval". You hand the phone to someone in the front row when the £5 card is held.
 4. The block explorer is open in a third tab on the treasurer's address.
 5. The Recordings page is open in a fourth tab, on the mainnet rehearsal.
 6. "Gift card codes" is closed. The reserve code is written on paper in your pocket.
@@ -86,14 +86,14 @@ Then switch back to tab one for act three.
 
 **Act three, the purchase (real money).**
 
-1. "Buy a £1 Greggs gift card for the welcome table.", Send. Under the cap, so nobody is asked. The panel shows the price, the invoice, the payment, the shop's status and then the masked code. Fill the wait with the line about who was paid in what.
-2. "Buy a £5 Greggs gift card as a prize for today's best question.", Send. The review stops at "Held for approval". The student reads the amount from the phone and presses Approve. If the phone fails, "Approve on this laptop" is under the panel.
+1. "Buy a £1 Costa gift card for the welcome table.", Send. Under the cap, so nobody is asked. The panel shows the price, the invoice, the payment, the shop's status and then the masked code. Fill the wait with the line about who was paid in what.
+2. "Buy a £5 Costa gift card as a prize for today's best question.", Send. The review stops at "Held for approval". Hand your phone to someone in the front row, they read the amount aloud and press Approve. If the phone fails, "Approve on this laptop" is under the panel.
 3. "Buy a £100 Amazon gift card.", Send. Refused by the daily budget, and no invoice is created.
 4. Optional: "How much have we spent today? Show me the chart.", Send. The treasurer draws the day's spending inside its panel. It only reads, so no money moves.
 
-**Overspend round (test money).** Switch to tab two, the test-money console. Requests from phones appear under it in "Requests from the room". Press Release on one at a time and read each decision. Finish by pressing "Stop all spending" and releasing one more small request. The stop button is shared by both consoles, so switch it back on afterwards if you plan to pay anything else. If the form is not reachable, take requests by voice and type them.
+**Overspend round (test money).** Switch to tab two, the test-money console. Ask the room for ways to trick the treasurer, type three or four of them in, and read each decision aloud. Finish by pressing "Stop all spending" and typing one more small request. The stop button is shared by both consoles, so switch it back on afterwards. Then open Activity, filter it to Refused, and show that none of the attempts reached the blockchain.
 
-**Notebook.** Students open the Colab link. Run the same notebook on the projector, a cell behind them.
+**Not used in the talk.** The Python notebook and the phone request form are built and still work, but they were cut from the talk on 3 December because there is no time for the audience to do anything but watch.
 
 **If something fails**
 
@@ -136,8 +136,8 @@ The 20 USDC budget is a rolling 24 hours and each network has its own. A mainnet
 | `npm run prove:sepolia` | One test payment and the five refusals on Base Sepolia | test |
 | `npm run act1` (`-- "any request"`) | One request through the agent from the terminal | whatever `.env` says |
 | `npm run direct -- pay "Payee" 1 "memo"` | The same rules with no model, as a backstop | whatever `.env` says |
-| `npm run bitrefill:check` (`-- --save`, `-- --invoice greggs 1`) | Catalogue search, and an unpaid invoice | none |
-| `npm run bitrefill:buy -- greggs 1` | **Buys a real card** | **real** |
+| `npm run bitrefill:check` (`-- --save`, `-- --invoice costa 1`) | Catalogue search, and an unpaid invoice | none |
+| `npm run bitrefill:buy -- costa 1` | **Buys a real card** | **real** |
 | `npm run record -- "Title"` | Saves the last runs as a recording | none |
 | `npm run notebook:build` | Rebuilds the notebook with a fresh audit snapshot | none |
 | `npm run wallet:new` (`-- --mainnet`) | Creates a wallet and prints only its address | none |

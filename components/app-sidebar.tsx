@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   ArrowSquareOutIcon, BellIcon, DotsThreeIcon, RobotIcon, BookOpenIcon, CaretRightIcon, ChartLineUpIcon, FolderIcon, GearIcon, HouseIcon,
-  LayoutIcon, ListChecksIcon, MagnifyingGlassIcon, PaletteIcon, ShieldIcon, SparkleIcon, SquaresFourIcon, TableIcon, TextboxIcon, UsersThreeIcon,
+  LayoutIcon, ListChecksIcon, MagnifyingGlassIcon, PaletteIcon, ShieldIcon, UserCircleIcon, SparkleIcon, SquaresFourIcon, TableIcon, TextboxIcon, UsersThreeIcon,
 } from '@phosphor-icons/react';
 import { PRESENTER, site } from '@/site.config';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -21,7 +21,7 @@ import {
 const ICONS: IconMap = {
   home: <HouseIcon />, palette: <PaletteIcon />, squares: <SquaresFourIcon />, layout: <LayoutIcon />, table: <TableIcon />,
   list: <ListChecksIcon />, form: <TextboxIcon />, users: <UsersThreeIcon />, gear: <GearIcon />, book: <BookOpenIcon />,
-  chart: <ChartLineUpIcon />, bell: <BellIcon />, folder: <FolderIcon />, search: <MagnifyingGlassIcon />, sparkle: <SparkleIcon />, shield: <ShieldIcon />,
+  chart: <ChartLineUpIcon />, bell: <BellIcon />, folder: <FolderIcon />, search: <MagnifyingGlassIcon />, sparkle: <SparkleIcon />, shield: <ShieldIcon />, user: <UserCircleIcon />,
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {

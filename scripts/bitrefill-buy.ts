@@ -2,7 +2,7 @@
 // It goes through the same rules as the console: under the cap it pays by itself, and over the cap it
 // waits for the approval page. It refuses to start unless .env says, in three places, that you mean it.
 //
-//   npm run bitrefill:buy -- greggs 1      the £1 rehearsal purchase (keep its code as the reserve)
+//   npm run bitrefill:buy -- costa 1       the £1 rehearsal purchase (keep its code as the reserve)
 //   npm run bitrefill:buy -- costa 1
 import './env';
 import { mainnetArmed, network, shopMode } from '../lib/treasury/config';

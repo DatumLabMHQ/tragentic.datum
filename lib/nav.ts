@@ -7,7 +7,7 @@ export type NavLink = { href: string; label: string };
 export type NavEntry = { href: string; label: string; icon?: IconName; children?: NavChild[] };
 export type IconName =
   | 'home' | 'palette' | 'squares' | 'layout' | 'table' | 'list' | 'form' | 'users' | 'gear'
-  | 'book' | 'chart' | 'bell' | 'folder' | 'search' | 'sparkle' | 'shield';
+  | 'book' | 'chart' | 'bell' | 'folder' | 'search' | 'sparkle' | 'shield' | 'user';
 
 /** How many children a nav entry shows before it links to the page for the rest. */
 export const NAV_CHILDREN_MAX = 12;

@@ -3,7 +3,7 @@
 // It uses whichever network .env names, and it is the same code path as the console.
 //
 //   npm run act1                                  the act one request
-//   npm run act1 -- "Buy a £1 Greggs gift card"   any other request
+//   npm run act1 -- "Buy a £1 Costa gift card"   any other request
 import './env';
 import { network, mainnetArmed } from '../lib/treasury/config';
 import { startRun } from '../lib/treasury/agent';

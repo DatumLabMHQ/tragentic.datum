@@ -2,8 +2,8 @@
 //
 //   npm run bitrefill:check                 connect, list the tools, find the UK Greggs, Costa and Amazon cards
 //   npm run bitrefill:check -- --save       also write the confirmed product ids into config/shop.json
-//   npm run bitrefill:check -- --invoice greggs 1
-//                                           also create an UNPAID invoice for a £1 Greggs card and show its
+//   npm run bitrefill:check -- --invoice costa 1
+//                                           also create an UNPAID invoice for a £1 Costa card and show its
 //                                           amount, then leave it to expire. Nothing is paid.
 import fs from 'node:fs';
 import path from 'node:path';
