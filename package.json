@@ -23,7 +23,9 @@
     "links": "tsx scripts/links.ts",
     "direct": "tsx scripts/direct.ts",
     "demo:test": "tsx scripts/demo-test.ts",
-    "x402:server": "tsx scripts/x402-server.ts"
+    "x402:server": "tsx scripts/x402-server.ts",
+    "serve": "tsx scripts/serve.ts",
+    "online": "tsx scripts/online.ts"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.332",

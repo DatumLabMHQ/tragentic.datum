@@ -62,6 +62,42 @@ For the phone and the room, "Phone and room links" under Presenter tools on each
 
 The phone has to reach the laptop. On your hotspot, with the laptop joined to it, the links work as they are. For students on the venue wifi to reach the request form, start a tunnel to the test-money console (`cloudflared tunnel --url http://localhost:4590`), put its address in `.env` as `PUBLIC_URL`, and start again. Never tunnel port 4580. Every page that can move money needs the presenter cookie or the approver token in any case.
 
+## Hosting it at tragentic.datumlab.xyz
+
+You chose on 3 December to run the whole console online, so the deck can link to it. It cannot go on Vercel, because it keeps its ledger in a file, starts the agent as its own process and holds the wallet key, so it runs as a container on Railway with a persistent disk. The image never contains a secret: the variables are pasted into Railway, and the ledger lives on the volume.
+
+One container serves both consoles behind one front door (`scripts/serve.ts`):
+
+| Address | What it is |
+|---|---|
+| https://tragentic.datumlab.xyz (and `www.`) | The main console. It follows the variables, so it is the real-money console during the talk |
+| https://test.tragentic.datumlab.xyz | The test-money console, always Base Sepolia and the practice shop. Act two and the overspend round |
+
+The data service for act two runs inside the container and is not reachable from outside.
+
+**What only you can do, in this order**
+
+1. Sign up at railway.com with the GitHub account that can see `DatumLabMHQ/tragentic.datum`, and take the Hobby plan. The trial's memory is too small for two consoles and the agent.
+2. New project, "Deploy from GitHub repo", pick `tragentic.datum`. Railway finds the `Dockerfile` and builds it, which takes a few minutes. The first start fails until step 4 is done, and that is expected.
+3. Add a volume to the service with the mount path `/data`.
+4. Open the service's variables, choose the raw editor, paste the whole of your `.env`, and add these three lines:
+   ```
+   TREASURER_DATA_DIR=/data
+   MAIN_PUBLIC_URL=https://tragentic.datumlab.xyz
+   TEST_PUBLIC_URL=https://test.tragentic.datumlab.xyz
+   ```
+5. Under Networking, add three custom domains: `tragentic.datumlab.xyz`, `www.tragentic.datumlab.xyz` and `test.tragentic.datumlab.xyz`, each on port 8080. Railway shows a CNAME target for each, and sometimes a TXT record to prove you own the domain.
+6. In GoDaddy's DNS for `datumlab.xyz`, add those records: CNAME `tragentic`, CNAME `www.tragentic` and CNAME `test.tragentic`, each pointing at the target Railway showed, plus any TXT record. Do not touch the existing records, because they serve datumlab.xyz itself. Railway issues the certificates once the records resolve, usually within a few minutes.
+7. On the laptop, run `npm run online`. It opens both hosted consoles in your browser, already unlocked, without printing the token. After that the link on the slide opens the console unlocked, for seven days.
+
+**Things that are different online**
+
+- **The server's ledger starts empty.** Its 24-hour budget knows nothing about payments made from the laptop, and the laptop's knows nothing about the server's. On the day, move money from one of them only. The float in the wallet is still the hard limit.
+- **The payee list comes from the repository.** Put your receiving address for the events officer under `"base"` in `config/payees.json`, then commit and push it, and Railway rebuilds with it. A changed variable needs a restart of the service, which Railway does when you save.
+- **The approval page and the request form** now work from any phone, with no hotspot needed. The approval link is still a secret, so keep "Phone and room links" off the projector.
+- **Act two's line about the data service** says it runs "on this laptop". Online it runs on the same server as the console, so say that instead.
+- **Keep `npm run demo` ready on the laptop as the fallback.** If the site is down, the local consoles and the recordings work as before.
+
 ## Run sheet for Friday
 
 **Backstage, 20 minutes before**
