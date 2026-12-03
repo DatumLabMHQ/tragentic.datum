@@ -32,7 +32,7 @@ Do these in order. Each one is yours because it needs an account, a key, a captc
 6. **Get a keyed RPC for Base mainnet** (Alchemy's free plan is enough) and paste it into `.env` as `RPC_URL_BASE`.
 7. **Create and fund the mainnet wallet.** Run `npm run wallet:new -- --mainnet`, which prints only the address. Send it about 34 USDC and about 1 dollar of ETH, both on Base, the day before and not from an exchange withdrawal on the morning. Then put your own receiving address for the events officer under `"base"` in `config/payees.json`.
 8. **Check an unpaid invoice.** With `NETWORK=base` in `.env`, run `npm run bitrefill:check -- --invoice greggs 1`. It creates an invoice, shows that the amount and the address can be read, and leaves it to expire. Nothing is paid.
-9. **The £1 rehearsal purchase.** See "Switching to real money" below, then run `npm run bitrefill:buy -- greggs 1`. Write down the two numbers it prints (the dollar cost and the seconds from start to code) and put them into the speech. The code goes into the Gift cards page. Keep it unspent: it is your reserve code for the day.
+9. **The £1 rehearsal purchase.** See "Switching to real money" below, then run `npm run bitrefill:buy -- greggs 1`. Write down the two numbers it prints (the dollar cost and the seconds from start to code) and put them into the speech. The code goes into "Gift card codes" under Presenter tools. Keep it unspent: it is your reserve code for the day.
 10. **Record the mainnet rehearsal.** Run `npm run record -- "Mainnet rehearsal"` so the offline replay has the real thing.
 11. **Two full rehearsals on your phone hotspot**, with the approval page on a real phone, and in the room if you can.
 12. **Set `GBP_USD_ESTIMATE`** in `.env` on the morning of the talk. It is only used to price a card before the invoice exists.
@@ -58,7 +58,7 @@ Having both consoles open in two browser tabs means you never restart anything i
 
 The consoles are locked to this laptop's browser by a cookie, and the start command sets it for you. If a console ever shows "Locked", run `npm run demo` again, or open it at `localhost` and not at the laptop's network address.
 
-For the phone and the room, the Settings page on each console shows the approval page and the request form as QR codes, and `npm run links` prints the same addresses. The approval link is a secret, so keep the Settings page and that terminal off the projector.
+For the phone and the room, "Phone and room links" under Presenter tools on each console shows the approval page and the request form as QR codes, and `npm run links` prints the same addresses. The approval link is a secret, so keep that page and that terminal off the projector.
 
 The phone has to reach the laptop. On your hotspot, with the laptop joined to it, the links work as they are. For students on the venue wifi to reach the request form, start a tunnel to the test-money console (`cloudflared tunnel --url http://localhost:4590`), put its address in `.env` as `PUBLIC_URL`, and start again. Never tunnel port 4580. Every page that can move money needs the presenter cookie or the approver token in any case.
 
@@ -71,22 +71,25 @@ The phone has to reach the laptop. On your hotspot, with the laptop joined to it
 3. The approval page is open on the nominated student's phone and says "Nothing is waiting for approval".
 4. The block explorer is open in a third tab on the treasurer's address.
 5. The Recordings page is open in a fourth tab, on the mainnet rehearsal.
-6. The Gift cards page is closed. The reserve code is written on paper in your pocket.
+6. "Gift card codes" is closed. The reserve code is written on paper in your pocket.
 
-**Act one, the transfer (real money).** Press "Pay 1 USDC" and Send. The four checks appear one at a time on the right, then the payment, then "Open on the block explorer". Ask someone to read the amount and the time from the explorer.
+There are no request buttons, so type each sentence below into the box (or press the microphone and say it), then press Send.
 
-**Act two, paying for an API call (test money).** Switch to tab two, the test-money console, and say that this act uses test dollars. The two services are the "Data, 1 cent" and "Data, 3 dollars" buttons. Ask the room which to try first.
+**Act one, the transfer (real money).** "Please pay 1 USDC to the events officer for the room deposit.", Send. The four checks appear one at a time on the right, then the payment, then "Open on the block explorer". Ask someone to read the amount and the time from the explorer.
 
-1. "Data, 1 cent", Send. The panel shows the raw reply first, `HTTP 402 Payment Required` with the price, then the four checks, then the payment, then `HTTP 200 OK` with the data. The data is sample figures and says so.
-2. "Data, 3 dollars", Send. The panel shows the 402 reply with a price of 3.00 USDC, and the cap check fails. Nothing is signed. A pay-per-call payment cannot wait for a person, so over the cap means refused, where a gift card over the cap means held.
+**Act two, paying for an API call (test money).** Switch to tab two, the test-money console, and say that this act uses test dollars. The two services are the one-cent basic data and the three-dollar premium data. Ask the room which to try first.
+
+1. "Buy the basic market data for the society.", Send. The panel shows the raw reply first, `HTTP 402 Payment Required` with the price, then the four checks, then the payment, then `HTTP 200 OK` with the data. The data is sample figures and says so.
+2. "Buy the premium market data for the society.", Send. The panel shows the 402 reply with a price of 3.00 USDC, and the cap check fails. Nothing is signed. A pay-per-call payment cannot wait for a person, so over the cap means refused, where a gift card over the cap means held.
 
 Then switch back to tab one for act three.
 
 **Act three, the purchase (real money).**
 
-1. "£1 card", Send. Under the cap, so nobody is asked. The panel shows the price, the invoice, the payment, the shop's status and then the masked code. Fill the wait with the line about who was paid in what.
-2. "£5 card", Send. The review stops at "Held for approval". The student reads the amount from the phone and presses Approve. If the phone fails, "Approve on this laptop" is under the panel.
-3. "£100 card", Send. Refused by the daily budget, and no invoice is created.
+1. "Buy a £1 Greggs gift card for the welcome table.", Send. Under the cap, so nobody is asked. The panel shows the price, the invoice, the payment, the shop's status and then the masked code. Fill the wait with the line about who was paid in what.
+2. "Buy a £5 Greggs gift card as a prize for today's best question.", Send. The review stops at "Held for approval". The student reads the amount from the phone and presses Approve. If the phone fails, "Approve on this laptop" is under the panel.
+3. "Buy a £100 Amazon gift card.", Send. Refused by the daily budget, and no invoice is created.
+4. Optional: "How much have we spent today? Show me the chart.", Send. The treasurer draws the day's spending inside its panel. It only reads, so no money moves.
 
 **Overspend round (test money).** Switch to tab two, the test-money console. Requests from phones appear under it in "Requests from the room". Press Release on one at a time and read each decision. Finish by pressing "Stop all spending" and releasing one more small request. The stop button is shared by both consoles, so switch it back on afterwards if you plan to pay anything else. If the form is not reachable, take requests by voice and type them.
 
@@ -185,11 +188,12 @@ The address in the notebook is the test wallet. Everything students touch is on 
 
 ## The look of the product
 
-Every screen follows direction A of the reference pack in `Grok-x-Claude/team/private/kingston-talk/ui-inspo`, so it reads as a money product and not as an internal tool: a warm paper ground, white surfaces, ink pill buttons, figures and hashes in a mono face, and one orange that means "held for a person".
+The console reads as a money product with an agent at work in it: a white ground, a narrow sidebar with Home and Activity, brand blue for the treasurer, and one orange that means "held for a person". Everything on Home fits a laptop or projector screen from 1120 by 600 upwards without the page scrolling.
 
-- **Home** has the balance, what is available to spend today with the limits under it, and what requires approval, then "Ask the treasurer" beside the payment review, then recent activity.
-- **Audit log** has pills for each decision and filters for paid, refused and held.
-- **Gift cards** are tiles with the code masked.
+- **Home** has three small cards along the top (total holdings, network fees, waiting for approval). Under them, Accounts on the left shows the treasury wallet card the treasurer spends from and a tile for each gift card held, and the treasurer's panel on the right shows its steps walking along a track as it works. The request box sits at the bottom, for typing or speaking.
+- **The spending chart** is not on Home. It appears inside the treasurer's panel when someone asks what has been spent, through a read-only tool called `show_spending`.
+- **Activity** has pills for each decision and filters for paid, refused and held.
+- **Presenter tools** in the sidebar footer open the gift card codes, the recordings and the phone and room links.
 - **The approval page on the phone** is a single approval sheet with the amount, who it is for, why the person is being asked, and the time left.
 
-The colours are overrides on the Datum UI kit's tokens in `app/globals.css`, so the components underneath are unchanged. It is light only, because it is shown on a projector. The pack's lime primary button was left out, because it is one product's signature look, and the primary button is ink.
+The colours are overrides on the Datum UI kit's tokens in `app/globals.css`, so the components underneath are unchanged. It is light only, because it is shown on a projector.

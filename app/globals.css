@@ -115,13 +115,13 @@
 .recharts-surface, .recharts-layer, .recharts-sector { outline: none; }
 
 /* The treasurer's own look, laid over the kit's tokens (the kit's rule: a product overrides tokens,
-   never components). A calm, light money product: warm paper ground, white surfaces, ink text, one
-   indigo for actions, and one orange that means "held for a person", which has to read louder than
+   never components). A calm, light money product: a white ground, neutral greys, ink text, one
+   indigo for actions and progress, and one orange that means "held for a person", which has to read louder than
    success from the back of a room. Light only, because it is shown on a projector. */
 :root, .dark {
-  --bg: #F6F5F1; --bg-2: #EEECE5; --surface: #FFFFFF; --surface-2: #FBFAF7;
-  --fg: #161616; --fg-muted: #5E5D58; --fg-dim: #8B8A84;
-  --line: #E6E3DC; --line-strong: #D6D2C8; --hover: #EEECE5;
+  --bg: #FFFFFF; --bg-2: #F4F4F5; --surface: #FFFFFF; --surface-2: #FAFAFA;
+  --fg: #161616; --fg-muted: #52525B; --fg-dim: #71717A;
+  --line: #E4E4E7; --line-strong: #D4D4D8; --hover: #F4F4F5;
   --brand-blue: #4B5BEA;
   --green: #1F8A4C; --green-soft: rgba(31, 138, 76, 0.10);
   --red: #C0362C; --red-soft: rgba(192, 54, 44, 0.08);
@@ -130,12 +130,33 @@
   --background: var(--bg); --foreground: var(--fg);
   --card: var(--surface); --card-foreground: var(--fg);
   --popover: var(--surface); --popover-foreground: var(--fg);
-  --primary: var(--fg); --primary-foreground: #FFFFFF;
+  --primary: var(--brand-blue); --primary-foreground: #FFFFFF;
   --secondary: var(--bg-2); --secondary-foreground: var(--fg);
   --muted: var(--bg-2); --muted-foreground: var(--fg-muted);
   --accent: var(--bg-2); --accent-foreground: var(--fg);
   --destructive: var(--red);
   --border: var(--line); --input: var(--line-strong); --ring: rgba(75, 91, 234, 0.45);
   --sidebar: var(--bg); --sidebar-foreground: var(--fg); --sidebar-primary: var(--fg); --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E9E6DE; --sidebar-accent-foreground: var(--fg); --sidebar-border: var(--line); --sidebar-ring: rgba(75, 91, 234, 0.45);
+  --sidebar-accent: #F4F4F5; --sidebar-accent-foreground: var(--fg); --sidebar-border: var(--line); --sidebar-ring: rgba(75, 91, 234, 0.45);
+}
+
+/* Tragentic: the treasurer's marker bobs a little while it walks between steps. */
+@keyframes tg-walk { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(4deg); } }
+.tg-walk { animation: tg-walk 0.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tg-walk { animation: none; } }
+
+/* Tragentic: Home fits the screen on a laptop or a projector. The frame stops at the bottom of the
+   window, the two middle panels share what is left, and only the treasurer's step list scrolls, inside
+   its own panel. Phones and narrow windows keep normal page scrolling. The footer's note is already in
+   the network badge, so it is hidden here. */
+@media (min-width: 1120px) and (min-height: 600px) {
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) { height: calc(100svh - 1rem); overflow: hidden; }
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) > div,
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) > div > div,
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) [data-slot="page"] { flex: 1 1 0%; min-height: 0; }
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) [data-slot="page"] { padding-top: 1rem; padding-bottom: 0.75rem; }
+  [data-slot="sidebar-inset"]:has([data-fit-screen]) footer { display: none; }
+  [data-fit-screen] [data-fit-fill] { flex: 1 1 0%; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  [data-fit-screen] [data-fit-panel] { min-height: 0; }
+  [data-fit-screen] [data-fit-scroll] { max-height: none; }
 }

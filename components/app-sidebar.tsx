@@ -6,10 +6,11 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  ArrowSquareOutIcon, BellIcon, BookOpenIcon, CaretRightIcon, ChartLineUpIcon, FolderIcon, GearIcon, HouseIcon,
+  ArrowSquareOutIcon, BellIcon, DotsThreeIcon, RobotIcon, BookOpenIcon, CaretRightIcon, ChartLineUpIcon, FolderIcon, GearIcon, HouseIcon,
   LayoutIcon, ListChecksIcon, MagnifyingGlassIcon, PaletteIcon, ShieldIcon, SparkleIcon, SquaresFourIcon, TableIcon, TextboxIcon, UsersThreeIcon,
 } from '@phosphor-icons/react';
-import { site } from '@/site.config';
+import { PRESENTER, site } from '@/site.config';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { isActive, NAV_CHILDREN_MAX, type IconMap } from '@/lib/nav';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
@@ -90,8 +91,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarFooter>
         <div className="flex items-center gap-2 px-2 py-1.5 group-data-[collapsible=icon]:hidden">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-(--brand-blue) text-xs font-semibold text-white">T</span>
-          <span className="flex min-w-0 flex-col leading-tight"><span className="truncate text-sm font-medium">Treasurer</span><span className="truncate text-xs text-muted-foreground">AI agent, spends inside limits</span></span>
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-(--brand-blue) text-white"><RobotIcon weight="fill" className="size-4" /></span>
+          <span className="flex min-w-0 flex-1 flex-col leading-tight"><span className="truncate text-sm font-medium">Treasurer</span><span className="truncate text-xs text-muted-foreground">AI agent, spends inside limits</span></span>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground" aria-label="Presenter tools">
+              <DotsThreeIcon weight="bold" className="size-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="end" className="min-w-48">
+              {PRESENTER.map((l) => <DropdownMenuItem key={l.href} render={<Link href={l.href} />}>{l.label}</DropdownMenuItem>)}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </SidebarFooter>
       <SidebarRail />

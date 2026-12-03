@@ -10,10 +10,14 @@ const ph = (v: string, fallback: string) => (v.startsWith('{{') && v.endsWith('}
 // NavEntry shape, even in a project whose nav has no sub-items.
 const NAV: NavEntry[] = [
   { href: '/', label: 'Home', icon: 'home' },
-  { href: '/log', label: 'Audit log', icon: 'list' },
-  { href: '/cards', label: 'Gift cards', icon: 'folder' },
-  { href: '/replay', label: 'Recordings', icon: 'book' },
-  { href: '/setup', label: 'Settings', icon: 'gear' },
+  { href: '/log', label: 'Activity', icon: 'list' },
+];
+// Presenter tools: the talk's fallbacks and the QR codes. They live in a small menu in the sidebar's
+// footer rather than the product's navigation, because they are not part of the product.
+export const PRESENTER: NavLink[] = [
+  { href: '/cards', label: 'Gift card codes' },
+  { href: '/replay', label: 'Recordings' },
+  { href: '/setup', label: 'Phone and room links' },
 ];
 const LINKS: NavLink[] = [];
 
