@@ -50,8 +50,12 @@ export function mainCode(redemption: unknown): string {
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
   walk(redemption);
-  const codes = found.filter((s) => !/^https?:\/\//i.test(s) && !/\s/.test(s));
-  return (codes.length ? codes : found).sort((a, b) => b.length - a.length)[0] ?? '';
+  // Dates such as an expiry time are not codes. Bitrefill sends some cards (Costa) as a link plus
+  // an expirationTime, and without this the timestamp won as the longest "code".
+  const isDate = (s: string) => /^\d{4}-\d\d-\d\d([T ][\d:.]+)?(Z|[+-]\d\d:?\d\d)?$/.test(s);
+  const useful = found.filter((s) => !isDate(s));
+  const codes = useful.filter((s) => !/^https?:\/\//i.test(s) && !/\s/.test(s));
+  return (codes.length ? codes : useful).sort((a, b) => b.length - a.length)[0] ?? '';
 }
 
 /** What the projector may show: the shape of the code with almost all of it hidden. */

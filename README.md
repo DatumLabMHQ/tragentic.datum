@@ -64,7 +64,7 @@ The phone has to reach the laptop. On your hotspot, with the laptop joined to it
 
 ## Hosting it at tragentic.datumlab.xyz
 
-You chose on 3 December to run the whole console online, so the deck can link to it. It cannot go on Vercel, because it keeps its ledger in a file, starts the agent as its own process and holds the wallet key, so it runs as a container on Railway with a persistent disk. The image never contains a secret: the variables are pasted into Railway, and the ledger lives on the volume.
+**Not used for the talk.** On 4 December you decided to keep the console on the laptop, and the slide links to http://localhost:4580. This section stays in case you host it later. You chose on 3 December to run the whole console online, so the deck can link to it. It cannot go on Vercel, because it keeps its ledger in a file, starts the agent as its own process and holds the wallet key, so it runs as a container on Railway with a persistent disk. The image never contains a secret: the variables are pasted into Railway, and the ledger lives on the volume.
 
 One container serves both consoles behind one front door (`scripts/serve.ts`):
 
